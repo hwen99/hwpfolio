@@ -38,20 +38,20 @@ As part of our transition from [MadCap Flare to Markdown](topic:madcap-flare-to-
 
 I designed and developed Document Builder, a publishing application that brings these steps together in a repeatable, configurable workflow adaptable to different project requirements. Its key capabilities, implementation details, and outcomes include:
 - Coordination of more than 20 processing and validation scripts
-- Implementation using Python, Flask, JavaScript, HTML/CSS, Markdown, and Git
-- Markdown and PDF release generation through a single workflow
+- Implementation using **Python**, **JavaScript**, **HTML/CSS**, **Markdown**, and **Git**
+- **Markdown** and **PDF** release **generation** through a single workflow
 - Pre- and post-build validation
 - Automated application and architecture testing
-- Non-destructive source processing
-- HTML and PDF previews, Markdown release ZIP generation, and API publishing
-- Team-wide use to produce content published on the documentation site
+- **Non-destructive source processing**
+- **HTML and PDF previews**, Markdown release ZIP generation, and **API publishing**
+- **Team-wide use** to produce content published on the documentation site
 
 
 ## My approach
 
 I mapped the required inputs, outputs and user flow, then defined the build sequence and the information each script needed to exchange.
 
-I adapted clean architecture principles to separate content rules and build workflows from the UI, file handling and tools, so individual processing steps could be changed independently. Mapping dependencies and user flows helped identify requirements and change impacts.
+I adapted **clean architecture principles** to separate content rules and build workflows from the UI, file handling and tools, so individual processing steps could be changed independently. **Mapping dependencies and user flows** helped identify requirements and change impacts.
 
 ![Handwritten Document Builder planning notes showing project setup, pre-build checks, output generation, and post-build checks, branching to preview and proposed publishing on success or file-specific errors on failure. A layered architecture diagram maps document rules, build workflows, adapters, and external tools, with arrows distinguishing dependencies from execution.](assets/planning-notes.png)
 
@@ -60,7 +60,7 @@ I adapted clean architecture principles to separate content rules and build work
 - **Validation before and after generation.** 
 Valid source files do not guarantee valid outputs: generation can introduce broken links, unresolved variables or incorrect PDF bookmarks. Source checks catch problems early; output checks verify the generated package. Reporting affected file paths helps writers troubleshoot without inspecting the code.
 - **Reliable, non-destructive script coordination.**
-A shared input contract keeps paths and release values consistent across scripts, including leading zeros in build numbers. Generated artifacts go to a separate output location, leaving source files unchanged.
+A shared input contract keeps paths and release values consistent across scripts, including leading zeros in build numbers. **Generated artifacts go to a separate output location**, leaving source files unchanged.
 - **Editable workflow components.**
 Writers can modify individual processing, validation and generation scripts to meet their project’s needs. The team can also improve existing scripts or add new checks while the shared input contract and execution order keep the overall workflow consistent.
 

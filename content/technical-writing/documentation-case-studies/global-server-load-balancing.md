@@ -74,6 +74,10 @@ I separated traffic distribution into the two decision stages—selecting a virt
     [Read: FortiGate Integration for SD-WAN Inbound Optimization →](https://docs.fortinet.com/document/fortiappsec-cloud/26.3.0/gslb-concept-guide/321153/fortigate-integration-for-sd-wan-inbound-optimization)
     
 
-## Early impact
+## Outcome
 
 Positive feedback from customers and sales teams indicated that the guide was useful in supporting product understanding and sales conversations.
+
+> “Great feedback from the sales engineers. The guide was very helpful for answering questions and sharing information with prospective customers.”
+>
+> — Product Manager

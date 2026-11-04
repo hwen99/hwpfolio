@@ -72,7 +72,7 @@ The copy addresses the reader directly and uses action verbs to make the next st
 - **Placement:** Release notes, *What’s new* sections, or in-app announcements.
 - **Situation:** Introducing a feature to users browsing product updates, with an emphasis on its everyday usefulness. Suits brands that favor approachable, conversational language.
 
-### Playful
+### Casual
 
 > **A new home for your paperwork**
 > 
