@@ -1,7 +1,7 @@
 ---
 id: web-application-firewall-onboarding-workflow
-title: "Onboarding documentation: Web application firewall"
-summary: Guiding security setup with clear steps and decision context.
+title: "Product onboarding guide: Web application firewall"
+summary: Developing end-to-end onboarding guidance that connects configuration steps with decisions, prerequisites, and outcomes.
 type: case-study
 status: professional
 audience:
@@ -20,7 +20,7 @@ Procedural documentation · Configuration guidance
 ## Overview
 
 - **Role:** Sole Technical Writer
-- **Deliverable:** End-to-end WAF onboarding documentation
+- **Deliverable:** End-to-end WAF product onboarding guide
 - **Audience:** Network and security engineers, IT administrators
 - **Tools:** MadCap Flare, Obsidian, Figma
 - **Timeline:** Originally published January 2024 · Restructured July 2026 for Flare → Markdown migration
@@ -30,11 +30,11 @@ Procedural documentation · Configuration guidance
 
 Onboarding a WAF application requires decisions about domains, origin servers, traffic routing, CDN behavior, security settings, and DNS. Some choices are difficult or impossible to reverse later.
 
-The documentation needed to connect configuration steps with their consequences and explain the work required outside the product, including firewall prerequisites and DNS changes. Users needed enough context to make informed decisions and complete the full onboarding process.
+The onboarding guide needed to connect configuration steps with their consequences and explain the work required outside the product, including firewall prerequisites and DNS changes. Users needed enough context to make informed decisions and complete the full onboarding process.
 
 ## My approach
 
-I structured the documentation around the user's complete onboarding journey. 
+I structured the guide around the user's complete onboarding journey, using sequential steps and decision context to help users learn the setup and apply it to their environment.
 
 Key decisions included: 
 

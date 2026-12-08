@@ -21,6 +21,12 @@ const pages = [
     title: `${collection.label} Portfolio`,
   })),
 ];
+const aboutPage = {
+  source: 'content/about.md',
+  output: 'about.html',
+  title: 'About Hannah Wen',
+  kind: 'about',
+};
 const portfolioTitle = collectionsConfig.map((collection) => collection.label).join(' & ');
 const escape = (value) =>
   value
@@ -100,6 +106,7 @@ for (const page of pages.filter((page) => page.kind !== 'home')) {
 }
 const mappedMarkdown = new Set([
   'content/index.md',
+  aboutPage.source,
   ...collectionsConfig.map((collection) => collection.source),
   ...topicSources,
 ]);
@@ -110,6 +117,7 @@ for (const source of contentMarkdown) {
   if (!mappedMarkdown.has(source))
     throw new Error(`Markdown source is not in the content map: ${source}`);
 }
+pages.push(aboutPage);
 pages.push(...[...collections.values()].flat());
 const studyList = (studies, showCaptions = true) => {
   const groups = [...new Set(studies.map((study) => study.group))];
@@ -208,7 +216,7 @@ for (const page of pages) {
       ? `<nav class="related-studies" aria-label="More case studies">
 <h2>More in ${page.parent.label}</h2>${studyList(collections.get(page.parent.kind).filter((study) => study !== page))}</nav>`
       : '');
-  const nav = `<a href="index.html"${page.kind === 'home' ? ' aria-current="page"' : ''}>Home</a>${collectionsConfig
+  const nav = `<a class="wordmark" href="index.html"${page.kind === 'home' ? ' aria-current="page"' : ''}>Hannah Wen</a>${collectionsConfig
     .map((collection) => {
       const studies = collections.get(collection.kind);
       const current = page.output === collection.output || page.parent?.kind === collection.kind;
@@ -233,7 +241,7 @@ ${collection.groups
 </div>
 </details>`;
     })
-    .join('')}`;
+    .join('')}<a href="about.html"${page.kind === 'about' ? ' aria-current="page"' : ''}>About</a>`;
   const outline =
     page.kind !== 'study' || !toc.length
       ? ''
@@ -251,7 +259,7 @@ ${collection.groups
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${page.title} — ${escape(portfolioTitle)}</title>
-<meta name="description" content="Hannah Wen’s portfolio of technical writing, product documentation, and documentation systems.">
+<meta name="description" content="Hannah Wen’s portfolio of technical writing, product documentation, documentation workflows, and tools.">
 <script>
 try {
   const savedTheme = localStorage.getItem('theme');
@@ -269,13 +277,17 @@ try {
 <script src="site/lightbox.js" defer></script>
 <script src="site/navigation.js" defer></script>
 </head>
-<body class="${page.kind}">
+<body id="top" class="${page.kind}">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<nav aria-label="Main navigation">${nav}<button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme"><span aria-hidden="true">◐</span></button></nav>
+<nav aria-label="Main navigation">${nav}<button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="theme-icon-sun-core" cx="12" cy="12" r="4"></circle><path class="theme-icon-sun-rays" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path><path class="theme-icon-moon" d="M20.4 15.3A8.7 8.7 0 0 1 8.7 3.6 9 9 0 1 0 20.4 15.3Z"></path></svg></button></nav>
 </header>
 <div class="page-shell">${outline}<main id="main">${content}</main>
 </div>
+<a class="back-to-top" href="#top">
+<span class="back-to-top-arrow" aria-hidden="true">↑</span>
+<span>Back to top</span>
+</a>
 <dialog class="lightbox" aria-label="Expanded image">
 <button class="lightbox-close" type="button" aria-label="Close expanded image">×</button>
 <img src="" alt="Expanded image">
@@ -295,10 +307,6 @@ try {
 <a href="https://github.com/hwen99/hwpfolio">
 <span class="link-icon icon-github" aria-hidden="true"></span>
 <span>GitHub</span>
-</a>
-<a href="#main">
-<span class="link-icon icon-arrow-up" aria-hidden="true"></span>
-<span>Back to top</span>
 </a>
 </div>
 </footer>

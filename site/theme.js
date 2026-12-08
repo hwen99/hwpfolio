@@ -1,5 +1,4 @@
 const themeToggle = document.querySelector('.theme-toggle');
-const themeIcon = themeToggle?.querySelector('[aria-hidden="true"]');
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 
 const savedTheme = () => {
@@ -13,13 +12,12 @@ const savedTheme = () => {
 
 const applyTheme = (theme) => {
   document.documentElement.dataset.theme = theme;
-  if (!themeToggle || !themeIcon) return;
+  if (!themeToggle) return;
 
   const nextTheme = theme === 'dark' ? 'light' : 'dark';
   const label = `Switch to ${nextTheme} mode`;
   themeToggle.setAttribute('aria-label', label);
   themeToggle.title = label;
-  themeIcon.textContent = theme === 'dark' ? '☀' : '☾';
 };
 
 applyTheme(document.documentElement.dataset.theme || (systemTheme.matches ? 'dark' : 'light'));

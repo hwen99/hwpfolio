@@ -3,13 +3,13 @@
   "collections": [
     {
       "kind": "systems",
-      "label": "Documentation Systems",
+      "label": "Documentation Workflows & Tools",
       "description": "Workflows and tools that support documentation.",
       "source": "content/documentation-systems/index.md",
       "output": "systems.html",
       "groups": [
         {
-          "label": "Documentation Systems",
+          "label": "Documentation Workflows & Tools",
           "topics": [
             "content/documentation-systems/document-builder.md",
             "content/documentation-systems/flare-to-markdown-migration.md",

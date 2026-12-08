@@ -2,7 +2,7 @@ import { readFile, access, readdir } from 'node:fs/promises';
 import path from 'node:path';
 const { collections } = JSON.parse(await readFile('content/navigation.json', 'utf8'));
 const expectedPages =
-  1 +
+  2 +
   collections.length +
   collections.flatMap((collection) => collection.groups.flatMap((group) => group.topics)).length;
 const names = (await readdir('_site')).filter((name) => name.endsWith('.html'));
@@ -13,6 +13,7 @@ const pages = new Map(
 );
 const overviewPages = new Set([
   'index.html',
+  'about.html',
   ...collections.map((collection) => collection.output),
 ]);
 let count = 0;

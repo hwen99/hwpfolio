@@ -1,7 +1,7 @@
 ---
 id: evaluating-documentation-for-ai-retrieval
 title: "AI answer evaluation: Content structure and retrieval"
-summary: Evaluating AI answers to distinguish documentation gaps from retrieval issues and inform content recommendations.
+summary: Evaluating AI answers with a repeatable question set to distinguish content gaps from retrieval issues and guide continuous improvement.
 type: case-study
 status: professional
 audience:
@@ -73,7 +73,7 @@ I compared the assistant’s answers before and after the migration and metadata
 
 ## Findings and implications
 
-**Responses improved for 44%** of the questions tested. I treated this as an exploratory finding because some prompts differed between runs, responses could vary, and the migration and metadata changes occurred together. The evaluation did not establish which changes caused the improvement.
+**Responses improved for 44%** of the questions tested. I used this exploratory result to inform content recommendations and further investigation. Some prompts differed between runs, responses could vary, and the migration and metadata changes occurred together, so the evaluation did not establish which changes caused the improvement.
 
 The findings informed practical content recommendations and identified areas for further investigation:
 
